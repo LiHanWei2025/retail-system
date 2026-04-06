@@ -1,0 +1,90 @@
+server:
+  port: 8080 #网关端口
+
+spring:
+  application:
+    name: retail-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        # 用户服务 API
+        - id: user-service
+          uri: lb://retail-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+
+        # 用户服务文档（doc.html）
+        - id: user-service-docs
+          uri: lb://retail-user
+          predicates:
+            - Path=/user-service/doc/**
+          filters:
+            - StripPrefix=1
+
+        # 用户服务 API 文档（v2/api-docs）
+        - id: user-service-api-docs
+          uri: lb://retail-user
+          predicates:
+            - Path=/user-service/v2/api-docs
+
+        # 会员服务
+        - id: member-service
+          uri: lb://retail-member
+          predicates:
+            - Path=/api/member/**
+          filters:
+            - StripPrefix=1
+
+        # 商品服务
+        - id: product-service
+          uri: lb://retail-product
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=1
+
+        # 订单服务
+        - id: order-service
+          uri: lb://retail-order
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=1
+
+        # 营销服务
+        - id: marketing-service
+          uri: lb://retail-marketing
+          predicates:
+            - Path=/api/marketing/**
+          filters:
+            - StripPrefix=1
+
+        # 消息服务
+        - id: message-service
+          uri: lb://retail-message
+          predicates:
+            - Path=/api/message/**
+          filters:
+            - StripPrefix=1
+
+        # 报表服务
+        - id: report-service
+          uri: lb://retail-report
+          predicates:
+            - Path=/api/report/**
+          filters:
+            - StripPrefix=1
+
+# Knife4j 配置
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN

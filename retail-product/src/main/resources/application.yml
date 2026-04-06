@@ -1,0 +1,35 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: retail-product
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  datasource:
+    url: jdbc:mysql://localhost:3307/retail_product_db?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.xinxuan.retail.product.entity
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+## MinIO 配置
+#minio:
+#  endpoint: http://localhost:9000
+#  access-key: minioadmin
+#  secret-key: minioadmin
+#  bucket-name: retail-product
+#
+## Elasticsearch 配置
+#elasticsearch:
+#  host: localhost
+#  port: 9200
+#  username: elastic
+#  password: changeme

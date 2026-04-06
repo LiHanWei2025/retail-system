@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinxuan.retail.member.mapper.MemberPointsLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.xinxuan.retail.member.entity.MemberPointsLog">
+            <id property="id" column="id" />
+            <result property="memberId" column="member_id" />
+            <result property="points" column="points" />
+            <result property="type" column="type" />
+            <result property="orderId" column="order_id" />
+            <result property="remark" column="remark" />
+            <result property="createTime" column="create_time" />
+            <result property="expiredTime" column="expired_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,member_id,points,type,order_id,remark,
+        create_time,expired_time
+    </sql>
+</mapper>

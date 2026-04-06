@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinxuan.retail.message.mapper.MessageRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.xinxuan.retail.message.entity.MessageRecord">
+            <id property="id" column="id" />
+            <result property="templateId" column="template_id" />
+            <result property="memberId" column="member_id" />
+            <result property="content" column="content" />
+            <result property="channel" column="channel" />
+            <result property="status" column="status" />
+            <result property="failReason" column="fail_reason" />
+            <result property="sendTime" column="send_time" />
+            <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,template_id,member_id,content,channel,status,
+        fail_reason,send_time,create_time
+    </sql>
+</mapper>

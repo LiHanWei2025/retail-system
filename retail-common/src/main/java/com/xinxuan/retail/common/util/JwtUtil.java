@@ -1,4 +1,4 @@
-package com.xinxuan.retail.common.until;
+package com.xinxuan.retail.common.util;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -33,6 +33,8 @@ public class JwtUtil {
                 .signWith(getSecretKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
+
+
     // 从token中获取用户ID
     public Long getUserId(String token) {
         return Long.valueOf(getClaims(token).getSubject());
@@ -65,6 +67,12 @@ public class JwtUtil {
     private SecretKey getSecretKey() {
         byte[] keyBytes = SECRET.getBytes(StandardCharsets.UTF_8);
         return Keys.hmacShaKeyFor(keyBytes);
+    }
+
+    // 获取token剩余有效时间（毫秒）
+    public long getExpiration(String token) {
+        Date expiration = getClaims(token).getExpiration();
+        return expiration.getTime() - System.currentTimeMillis();
     }
 
 

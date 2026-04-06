@@ -1,0 +1,25 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: retail-message
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  datasource:
+    url: jdbc:mysql://localhost:3307/retail_message_db?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  rocketmq:
+    name-server: localhost:9876
+    producer:
+      group: retail-message-producer
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.xinxuan.retail.message.entity
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
